@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gavri ❤️ Dhanjay | 24 Jan 2027</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif}
+body{background:#4a0e0e;color:#fff;text-align:center;overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;background:linear-gradient(#7a1a1a,#4a0e0e)}
+.hero h1{font-size:52px;color:#FFD700;line-height:1.1}
+.hero p{font-size:20px;margin:10px 0}
+.gold{color:#FFD700}
+.card{background:#FFF8E7;color:#4a0e0e;margin:15px;border-radius:20px;padding:25px}
+.btn{display:block;background:#B8860B;color:white;padding:15px;margin:12px;border-radius:50px;text-decoration:none;font-weight:bold;font-size:18px}
+.count{font-size:32px;font-weight:bold;color:#B8860B;margin:10px 0}
+.ribbon{background:#FFD700;color:#4a0e0e;padding:12px 25px;border:none;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:20px}
+#curtain{position:fixed;inset:0;background:#8B0000;z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+#curtain.opening{transform:translateY(-100%);pointer-events:none}
+#curtain h2{font-size:40px;color:#FFD700}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="curtain">
+  <h2>🎀 Gavri ❤️ Dhanjay 🎀</h2>
+  <p style="margin:15px">Card ughadnyasathi Ribbon Cut kara</p>
+  <button class="ribbon" onclick="openCard()">✂️ Ribbon Cut Kara</button>
+</div>
+
+<div class="hero">
+  <p>॥ श्री गणेशाय नमः ॥</p>
+  <p>SHUBH VIVAH</p>
+  <h1>Gavri<br><span style="font-size:30px">❤️</span><br>Dhanjay</h1>
+  <p class="gold">24 JANUARY 2027 • 1 PM</p>
+  <p>Kanyadan Banquet Hall & Mangal Karyalay, Deola</p>
+  <div id="countdown" class="count" style="color:#FFD700">Loading...</div>
+  <p>days Baki Ahet!</p>
+</div>
+
+<div class="card">
+  <h2>💛 function💛</h2>
+  <br>
+  <h3>💚 22 Jan - Mehendi</h3>
+  <p>7 PM Onwards</p><br>
+  <h3>💛 23 Jan - Haldi</h3>
+  <p>7 PM Onwards</p><br>
+  <h3>❤️ 24 Jan - lagn</h3>
+  <p>1 PM - Kanyadan Banquet Hall, Deola</p>
+</div>
+
+<div class="card">
+  <h2>📍 Venue</h2>
+  <p>Kanyadan Banquet Hall & Mangal Karyalay, Deola</p>
+  <a class="btn" href="https://maps.app.goo.gl/jRz2GtwWky7557X66" target="_blank">📍 Google Maps Var Bagha</a>
+  <a class="btn" style="background:#25D366" href="https://wa.me/?text=Namaste!%20Mi%20Gavri%20ani%20Dhanjay%20chya%20lagnasathi%20yenar%20ahe%20❤️%2024%20Jan%202027%20Deola" target="_blank">✅ RSVP - WhatsApp Var Kalva</a>
+  <a class="btn" style="background:#4a0e0e" href="tel:+91">📞 Call Kara</a>
+</div>
+
+<p style="padding:20px;opacity:.8">Made with ❤️ for Gavri & Dhanjay</p>
+
+<script>
+function openCard(){
+  const curtain=document.getElementById('curtain');
+  curtain.addEventListener('transitionend',event=>{
+    if(event.propertyName==='transform')curtain.classList.add('hidden');
+  },{once:true});
+  curtain.classList.add('opening');
+}
+const target = new Date("2027-01-24T13:00:00").getTime();
+setInterval(()=>{
+  const now = new Date().getTime();
+  const d = target - now;
+  const days = Math.floor(d/(1000*60*60*24));
+  const hrs = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  document.getElementById('countdown').innerText = days + " days : " + hrs + " hours";
+},1000)
+</script>
+</body>
+</html>
